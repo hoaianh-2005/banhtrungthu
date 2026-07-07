@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bánh trung thu như lan</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-image: url('./anh/gen-h-br.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: scroll;
+      background-repeat: no-repeat;
+      color: #fff;
+    }
+
+    /* Header cố định */
+    header {
+      background-color: #191970;
+      color: #ffffcc;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .header-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding-left: 5px;
+      /* sát lề trái hơn */
+      padding-right: 5px;
+      /* sát lề phải hơn */
+      padding-top: 10px;
+      padding-bottom: 10px;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 60px;
+    }
+
+    .search-bar {
+      flex: 1;
+      margin: 0 50px;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 10px 15px 10px 40px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      background-color: #e6e8f0;
+      color: #191970;
+    }
+
+    .search-bar i {
+      position: absolute;
+      top: 50%;
+      left: 15px;
+      transform: translateY(-50%);
+      color: #191970;
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-left: auto;
+    }
+
+    .menu a {
+      color: #ffffcc;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .menu a:hover {
+      color: #ffd700;
+    }
+
+    .cart-icon {
+      background-color: #4a63d0;
+      padding: 8px;
+      border-radius: 50%;
+      color: #ffffcc;
+      font-size: 18px;
+      transition: background-color 0.3s;
+    }
+
+    .cart-icon:hover {
+      background-color: #607ee6;
+    }
+
+    /* Dịch xuống để không bị header che */
+    .spacer {
+      height: 80px;
+    }
+
+    .wave-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: nowrap;
+      overflow: hidden;
+    }
+
+    .semi-circle {
+      width: 100px;
+      height: 45px;
+      background: #191970;
+      border-top-left-radius: 45px;
+      border-top-right-radius: 45px;
+      transform: rotate(180deg);
+      margin: 0;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .slider-wrapper {
+      padding: 30px;
+    }
+
+    .slider {
+      position: relative;
+      width: 100%;
+      height: 600px;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    .slides {
+      display: flex;
+      width: 300%;
+      height: 100%;
+      animation: slide 15s infinite;
+    }
+
+    .slides img {
+      width: 100vw;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      flex-shrink: 0;
+      border-radius: 12px;
+    }
+
+    @keyframes slide {
+
+      0%,
+      30% {
+        transform: translateX(0);
+      }
+
+      33.33%,
+      63.33% {
+        transform: translateX(-100vw);
+      }
+
+      66.66%,
+      96.66% {
+        transform: translateX(-200vw);
+      }
+
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    .bold-text {
+      font-weight: bold;
+      font-size: 40px;
+      color: #191970;
+      font-family: Arial, sans-serif;
+      padding: 5px;
+      margin: 5px auto;
+      max-width: 1200px;
+    }
+
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 50px;
+      max-width: 1200px;
+      margin: auto;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .text-section {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .text-section p {
+      padding-left: 8px;
+      padding-right: 4px;
+      margin: 15px 0;
+      font-size: 18px;
+      color: #191970;
+    }
+
+    .image-section {
+      flex: 1;
+      min-width: 300px;
+      text-align: center;
+    }
+
+    .image-section img {
+      width: 600px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .gioithieu {
+      font-size: 20px;
+      color: #191970;
+      margin: 15px 0;
+    }
+
+    .gioithieu-item {
+      padding-left: 30px;
+      position: relative;
+      font-size: 18px;
+      color: #191970;
+      margin: 15px 0;
+    }
+
+    .gioithieu-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 12px;
+      height: 12px;
+      background-color: #191970;
+      border-radius: 50%;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .card {
+      background-color: rgba(255, 255, 255, 0.393);
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      padding: 16px;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 12px;
+      background-color: #eaeaea;
+    }
+
+    .regular-text {
+      font-weight: normal;
+      font-size: 25px;
+      color: #191970;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .buy-now {
+      background-color: #194d9a;
+      color: white;
+      border: none;
+      padding: 10px 50px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .cart-btn {
+      width: 36px;
+      height: 36px;
+      background-color: white;
+      color: #194d9a;
+      border: 2px solid #194d9a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 992px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer {
+      background-color: #191970;
+      color: #ffffcc;
+      padding-top: 60px;
+      position: relative;
+    }
+
+    .footer-wave {
+      display: flex;
+      justify-content: center;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      transform: translateY(-80%);
+      overflow: hidden;
+    }
+
+    .semicircle {
+      width: 100px;
+      height: 45px;
+      background: #191970;
+      border-top-left-radius: 45px;
+      border-top-right-radius: 45px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .footer-title {
+      font-size: 25px;
+      padding-left: 20px;
+      text-align: left;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: center;
+      gap: 120px;
+      flex-wrap: wrap;
+      padding: 10px 20px 30px;
+      text-align: center;
+    }
+
+    .footer-content p {
+      font-size: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .footer-content {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <img src="./anh/logo vàng.png" alt="Logo Như Lan">
+      </div>
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Bánh trung thu Như Lan" />
+      </div>
+      <nav class="menu">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#san-pham">Sản phẩm</a>
+        <a href="#lien-he">Liên hệ</a>
+        <i class="fas fa-shopping-cart cart-icon"></i>
+      </nav>
+    </div>
+  </header>
+
+  <!-- spacer tránh che nội dung -->
+  <div class="spacer"></div>
+
+  <!-- Sóng -->
+  <div class="wave-container">
+    <div class="semi-circle"></div>
+    <div class="semi-circle"></div>
+    <div class="semi-circle"></div>
+    <div class="semi-circle"></div>
+    <div class="semi-circle"></div>
+    <div class="semi-circle"></div>
+    <div class="semi-circle"></div>
+    <div class="semi-circle"></div>
+    <div class="semi-circle"></div>
+    <div class="semi-circle"></div>
+    <div class="semi-circle"></div>
+    <div class="semi-circle"></div>
+    <div class="semi-circle"></div>
+    <div class="semi-circle"></div>
+    <div class="semi-circle"></div>
+    <div class="semi-circle"></div>
+    <div class="semi-circle"></div>
+    <div class="semi-circle"></div>
+    <div class="semi-circle"></div>
+    <div class="semi-circle"></div>
+  </div>
+
+  <!-- Slide -->
+  <div class="slider-wrapper">
+    <div class="slider">
+      <div class="slides">
+        <img src="./anh/slide1.png" alt="Slider 1" />
+        <img src="./anh/slide2.png" alt="Slider 2" />
+        <img src="./anh/slide3.png" alt="Slider 3" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Giới thiệu -->
+  <div id="gioi-thieu"></div>
+  <p class="bold-text">Giới thiệu</p>
+  <div class="container">
+    <div class="text-section">
+      <p class="gioithieu">
+        Như Lan là thương hiệu bánh Trung Thu mới, mang tinh thần kết nối giữa truyền
+        thống và thế hệ hiện đại. Không dựa trên di sản thương hiệu cũ, Như Lan xây
+        dựng bản sắc riêng bằng cách làm mới trải nghiệm Trung Thu theo hướng văn
+        hóa – thẩm mỹ – cảm xúc.
+      </p>
+
+      <div class="gioithieu-item">
+        Gìn giữ giá trị truyền thống theo cách hiện đại: Như Lan kế thừa những giá trị
+        nguyên bản của mùa trăng – sự đoàn viên, ký ức gia đình, nét ẩm thực Việt.
+      </div>
+
+      <div class="gioithieu-item">
+        Truyền cảm hứng bằng thiết kế và thông điệp: Từ bao bì, tông màu, đến tên gọi, mỗi
+        chi tiết đều được chăm chút để mang lại cảm giác trang trọng, ấm áp và khác
+        biệt.
+      </div>
+
+      <div class="gioithieu-item">
+        Vị thế của thương hiệu mới tinh tế, gắn kết, kể chuyện: Như Lan cố gắng hướng đến việc trở thành thương
+        hiệu được chọn vì chất riêng – hiện đại nhưng vẫn lắng đọng bản sắc Việt.
+      </div>
+    </div>
+    <div class="image-section">
+      <img src="./anh/bao bì cấp 2 final.png" alt="Hình minh họa" />
+    </div>
+  </div>
+
+  <!-- Sản phẩm -->
+  <div id="san-pham"></div>
+  <p class="bold-text">Sản phẩm</p>
+  <div class="grid">
+    <!-- các card sản phẩm -->
+    <div class="card" data-name="Nhân đậu đỏ" data-price="125000">
+      <img src="./anh/gen-h-4.jpg" alt="Nhân đậu đỏ" />
+      <div class="regular-text">Nhân đậu đỏ </div>
+      <div class="button-group">
+        <a href="sanpham1.html">
+          <button class="buy-now">Mua ngay</button>
+        </a>
+        <button class="cart-btn"><i class="fas fa-shopping-cart"></i></button>
+      </div>
+    </div>
+
+    <div class="card" data-name="Nhân trà xanh" data-price="125000">
+      <img src="./anh/gen-h-1.jpg" alt="Nhân trà xanh" />
+      <div class="regular-text">Nhân trà xanh</div>
+      <div class="button-group">
+        <a href="sanpham2.html">
+          <button class="buy-now">Mua ngay</button>
+        </a>
+        <button class="cart-btn"><i class="fas fa-shopping-cart"></i></button>
+      </div>
+    </div>
+
+    <div class="card" data-name="Nhân hạt sen" data-price="125000">
+      <img src="./anh/gen-h-3.jpg" alt="Nhân hạt sen" />
+      <div class="regular-text">Nhân hạt sen</div>
+      <div class="button-group">
+        <a href="sanpham3.html">
+          <button class="buy-now">Mua ngay</button>
+        </a>
+        <button class="cart-btn"><i class="fas fa-shopping-cart"></i></button>
+      </div>
+    </div>
+
+    <div class="card" data-id="4" data-name="Nhân khoai môn" data-price="125000">
+      <img src="./anh/gen-h-2.jpg" alt="Nhân khoai môn" />
+      <div class="regular-text">Nhân khoai môn</div>
+      <div class="button-group">
+        <a href="sanpham4.html">
+          <button class="buy-now">Mua ngay</button>
+        </a>
+        <button class="cart-btn"><i class="fas fa-shopping-cart"></i></button>
+      </div>
+    </div>
+
+    <div class="card" data-name="Combo 4 hộp không full box " data-price="490000">
+      <img src="./anh/banh5.png" alt="Combo 4 bánh" />
+      <div class="regular-text">Combo 4 hộp không full box</div>
+      <div class="button-group">
+        <a href="sanpham5.html">
+          <button class="buy-now">Mua ngay</button>
+        </a>
+        <button class="cart-btn"><i class="fas fa-shopping-cart"></i></button>
+      </div>
+    </div>
+
+    <div class="card" data-name="Combo 4 hộp full box " data-price="690000">
+      <img src="./anh/gen-h-anhcuoi.jpg" alt="Combo full box">
+      <div class="regular-text">Combo 4 hộp full box</div>
+      <div class="button-group">
+        <a href="sanpham6.html">
+          <button class="buy-now">Mua ngay</button>
+        </a>
+        <button class="cart-btn"><i class="fas fa-shopping-cart"></i></button>
+      </div>
+    </div>
+  </div>
+  <br><br><br>
+  <!-- Footer -->
+  <footer class="footer" id="lien-he">
+    <div class="footer-wave">
+      <div class="semicircle"></div>
+      <div class="semicircle"></div>
+      <div class="semicircle"></div>
+      <div class="semicircle"></div>
+      <div class="semicircle"></div>
+      <div class="semicircle"></div>
+      <div class="semicircle"></div>
+      <div class="semicircle"></div>
+      <div class="semicircle"></div>
+      <div class="semicircle"></div>
+      <div class="semicircle"></div>
+      <div class="semicircle"></div>
+      <div class="semicircle"></div>
+      <div class="semicircle"></div>
+      <div class="semicircle"></div>
+      <div class="semicircle"></div>
+      <div class="semicircle"></div>
+      <div class="semicircle"></div>
+      <div class="semicircle"></div>
+    </div>
+    <h3 class="footer-title">Liên hệ</h3>
+    <div class="footer-content">
+      <p>📞 0998 789 779</p>
+      <p>📍 365 Phan Trung, Bình Thạnh, TP.HCM</p>
+      <p>📧 NhuLan@gmail.com</p>
+    </div>
+  </footer>
+</body>
+<script>
+  function normalizeText(text) {
+    return text
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-zA-Z0-9 ]/g, "")
+      .toLowerCase()
+      .trim();
+  }
+
+  document.querySelector('.search-bar input').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      const searchValue = normalizeText(e.target.value);
+      const cards = document.querySelectorAll('.card');
+
+      let found = false;
+
+      cards.forEach(card => {
+        const productName = card.getAttribute("data-name");
+        const normalizedProduct = normalizeText(productName);
+        if (normalizedProduct === searchValue) {
+          card.scrollIntoView({ behavior: 'smooth' });
+          card.style.boxShadow = '0 0 20px 5px gold';
+          setTimeout(() => {
+            card.style.boxShadow = '';
+          }, 2000);
+          found = true;
+        }
+      });
+
+      if (!found) {
+        alert('Không tìm thấy sản phẩm "' + e.target.value + '". Hãy kiểm tra lại tên.');
+      }
+    }
+  });
+  const cartButtons = document.querySelectorAll('.cart-btn');
+
+  cartButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.card');
+      const name = card.getAttribute('data-name');
+      const image = card.querySelector('img').getAttribute('src');
+      const price = parseInt(card.getAttribute('data-price')) || 0;
+
+      const product = { name, image, price, quantity: 1 };
+
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+      // Kiểm tra xem sản phẩm đã có trong giỏ chưa
+      const existing = cart.find(item => item.name === product.name);
+
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push(product);
+      }
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`Đã thêm "${name}" vào giỏ hàng!`);
+    });
+  });
+
+  // Điều hướng tới trang giỏ hàng khi nhấn icon ở header
+  document.querySelector('.cart-icon').addEventListener('click', () => {
+    window.location.href = 'cart.html';
+  });
+
+</script>
+
+
+</html>
